@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统总览 · 稳态智擎</title>
+  <meta name="description" content="矿山综合能源系统稳态运行优化原型系统：动态演化图谱、稳态进化优化、双层知识图谱与仿真验证。">
+  <meta name="theme-color" content="#07110f">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('cmies-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234fe0b6'/%3E%3Cpath d='M8 27.5 15.5 16 21 24 26.5 18.5 33 27.5' fill='none' stroke='%2306110d' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='12' r='2.8' fill='%2306110d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-contour" aria-hidden="true">
+        <svg viewBox="0 0 300 900" preserveAspectRatio="none">
+          <path d="M-40 120 C60 180 30 260 110 300 C180 335 160 430 230 470 C310 515 260 600 340 650"/>
+          <path d="M-60 240 C40 300 10 380 90 420 C160 455 140 550 210 590 C290 635 240 720 320 770"/>
+          <path d="M-20 500 C80 560 50 640 130 680 C200 715 180 810 260 850"/>
+          <path d="M-80 680 C20 740 -10 820 70 860 C140 895 120 990 200 1030"/>
+        </svg>
+      </div>
+
+      <div class="sidebar-top">
+        <a class="brand" href="#/overview" aria-label="稳态智擎首页">
+          <span class="brand-mark">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7fefcf"/>
+                  <stop offset="1" stop-color="#35b995"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="11" fill="url(#brandGradient)"/>
+              <path d="M7 27.5 14.5 15.5 20 23.5 25.5 17.5 33 27.5" fill="none" stroke="#05110d" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M8 31.5h24" stroke="#05110d" stroke-width="1.6" opacity=".36"/>
+              <circle cx="28.5" cy="11.5" r="2.8" fill="#05110d"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>稳态智擎</strong>
+            <small>MINE IES · STEADY</small>
+          </span>
+        </a>
+
+        <div class="mine-card">
+          <span class="mine-icon"><span class="ico" data-icon="factory"></span></span>
+          <div>
+            <span class="mine-label">示范矿山 · 综合能源站</span>
+            <strong>山西 · 龙泉煤矿</strong>
+          </div>
+          <span class="mine-live"></span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="功能模块">
+        <div class="nav-section">运行决策</div>
+        <a class="nav-item" data-page="overview" href="#/overview">
+          <span class="nav-ico" data-icon="grid"></span><span>系统总览</span><span class="nav-mark"></span>
+        </a>
+        <a class="nav-item" data-page="perception" href="#/perception">
+          <span class="nav-ico" data-icon="radio"></span><span>多模态感知</span>
+        </a>
+        <a class="nav-item" data-page="evolution" href="#/evolution">
+          <span class="nav-ico" data-icon="share"></span><span>动态演化图谱</span>
+        </a>
+        <a class="nav-item" data-page="scenarios" href="#/scenarios">
+          <span class="nav-ico" data-icon="layers"></span><span>场景推演</span>
+        </a>
+        <a class="nav-item" data-page="optimization" href="#/optimization">
+          <span class="nav-ico" data-icon="cpu"></span><span>稳态进化优化</span>
+        </a>
+        <a class="nav-item" data-page="dispatch" href="#/dispatch">
+          <span class="nav-ico" data-icon="calendar"></span><span>调度方案</span>
+        </a>
+
+        <div class="nav-section">知识进化</div>
+        <a class="nav-item" data-page="knowledge" href="#/knowledge">
+          <span class="nav-ico" data-icon="book"></span><span>优化知识图谱</span>
+        </a>
+        <a class="nav-item" data-page="evaluation" href="#/evaluation">
+          <span class="nav-ico" data-icon="bar"></span><span>性能评估</span>
+        </a>
+
+        <div class="nav-section">验证平台</div>
+        <a class="nav-item" data-page="lab" href="#/lab">
+          <span class="nav-ico" data-icon="flask"></span><span>仿真实验室</span>
+        </a>
+        <a class="nav-item" data-page="about" href="#/about">
+          <span class="nav-ico" data-icon="info"></span><span>项目概览</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="steady-widget">
+          <div class="steady-head"><span>稳态指数</span><span class="steady-live"><i></i>LIVE</span></div>
+          <div class="steady-main">
+            <div class="mini-ring" style="--value:92.6"><span>92.6</span></div>
+            <div class="steady-copy"><strong>安全 · 经济 · 低碳</strong><small>方案簇已通过 6 项约束校验</small></div>
+          </div>
+        </div>
+        <div class="sidebar-meta">
+          <span>国自然面上项目 · 2027—2030</span>
+          <span class="sidebar-status"><i class="live-dot"></i>图谱在线 · 同步 42 ms</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="打开导航">
+            <span class="ico" data-icon="menu"></span>
+          </button>
+          <div class="heading">
+            <span class="heading-eyebrow" id="eyebrow">运行决策 / OVERVIEW</span>
+            <h1 id="pageTitle">系统总览</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="tour-pill" id="tourPill"><i class="live-dot"></i>自动演示中</span>
+          <div class="live-chip"><span class="live-dot"></span><span>稳态模拟运行中</span></div>
+          <button class="icon-btn" id="tourBtn" type="button" title="自动演示" aria-label="自动演示" aria-pressed="false">
+            <span class="ico" data-icon="play"></span>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" title="切换主题">
+            <span class="ico" data-icon="moon"></span>
+          </button>
+          <button class="icon-btn has-badge" id="bellBtn" type="button" aria-label="运行通知">
+            <span class="ico" data-icon="bell"></span><i class="badge-dot"></i>
+          </button>
+          <div class="clock"><strong id="clockTime">16:14</strong><small id="clockDate">2026.12.24</small></div>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        <span>稳态智擎 · 矿山综合能源系统稳态运行优化原型系统</span>
+        <span class="footer-mid">SCENARIO → ALGORITHM → KNOWLEDGE</span>
+        <span>演示数据为典型矿山算例仿真生成</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker" id="drawerKicker"></span>
+        <h2 id="drawerTitle"></h2>
+      </div>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭详情">
+        <span class="ico" data-icon="close"></span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <noscript>
+    <div class="noscript">本原型系统需要启用 JavaScript 才能运行。</div>
+  </noscript>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages-core.js"></script>
+  <script src="js/pages-graph.js"></script>
+  <script src="js/pages-plan.js"></script>
+  <script src="js/pages-knowledge.js"></script>
+  <script src="js/pages-lab.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
