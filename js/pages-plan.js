@@ -39,8 +39,8 @@ const SIMILARITY_MATRIX = scenarios.map((_, i) =>
 );
 
 function simColor(v) {
-  const alpha = clamp((v - 0.62) * 1.7, 0.06, 0.62);
-  return `rgba(79, 224, 182, ${alpha.toFixed(2)})`;
+  const strength = Math.round(clamp((v - 0.62) * 170, 10, 80));
+  return `color-mix(in srgb, var(--accent) ${strength}%, transparent)`;
 }
 
 function optChartHtml(gen) {
@@ -577,7 +577,7 @@ function renderScheduleHeatmap(currentHour) {
     ${rows
       .map(
         (r) => `<div class="schedule-row"><span class="schedule-label">${r.name}</span>${r.values
-          .map((v, i) => `<span class="schedule-cell ${i === currentHour ? 'is-current' : ''}" style="background:rgba(79,224,182,${(0.05 + clamp(v, 0, 1) * 0.8).toFixed(2)})" data-tip="${esc(r.name + ' · ' + HOURS[i] + ' · 相对出力 ' + Math.round(clamp(v, 0, 1) * 100) + '%')}"></span>`)
+          .map((v, i) => `<span class="schedule-cell ${i === currentHour ? 'is-current' : ''}" style="background:color-mix(in srgb, var(--accent) ${Math.round(6 + clamp(v, 0, 1) * 78)}%, transparent)" data-tip="${esc(r.name + ' · ' + HOURS[i] + ' · 相对出力 ' + Math.round(clamp(v, 0, 1) * 100) + '%')}"></span>`)
           .join('')}</div>`
       )
       .join('')}`;

@@ -10,10 +10,9 @@ const PAGES = {
   knowledge: { title: '优化知识图谱', eyebrow: '知识进化 / KNOWLEDGE GRAPH', render: renderKnowledge, bind: bindKnowledge },
   evaluation: { title: '性能评估', eyebrow: '知识进化 / EVALUATION', render: renderEvaluation, bind: bindEvaluation },
   lab: { title: '仿真实验室', eyebrow: '验证平台 / SIMULATION LAB', render: renderLab, bind: bindLab },
-  about: { title: '项目概览', eyebrow: '验证平台 / PROJECT OVERVIEW', render: renderAbout, bind: bindAbout },
 };
 
-const TOUR_ORDER = ['overview', 'perception', 'evolution', 'scenarios', 'optimization', 'dispatch', 'knowledge', 'evaluation', 'lab', 'about'];
+const TOUR_ORDER = ['overview', 'perception', 'evolution', 'scenarios', 'optimization', 'dispatch', 'knowledge', 'evaluation', 'lab'];
 let pageTimers = [];
 let tourTimer = null;
 let toastCount = 0;
@@ -80,7 +79,7 @@ function setTheme(theme) {
   appState.theme = theme;
   document.documentElement.dataset.theme = theme;
   try {
-    localStorage.setItem('cmies-theme', theme);
+    localStorage.setItem('cmies-theme-paper-bright', theme);
   } catch (e) {
     /* 本地存储不可用不影响演示 */
   }
@@ -128,7 +127,7 @@ function closeMobileNav() {
 function assetDrawerHtml(asset) {
   const labels = ['8 周前', '7 周前', '6 周前', '5 周前', '4 周前', '3 周前', '2 周前', '本周'];
   const minTrend = Math.max(0, Math.floor((Math.min(...asset.trend) - 6) / 5) * 5);
-  const color = asset.health >= 90 ? 'var(--c-1)' : asset.health >= 86 ? 'var(--c-3)' : 'var(--c-2)';
+  const color = asset.health >= 90 ? 'var(--good)' : asset.health >= 86 ? 'var(--c-3)' : 'var(--c-2)';
   const chart = chartLine({
     labels,
     series: [{ name: asset.metricLabel || '健康度', color, values: asset.trend, area: true }],
@@ -304,7 +303,7 @@ function initTooltip() {
 
 function initShell() {
   hydrateIcons(document);
-  setTheme(document.documentElement.dataset.theme || 'dark');
+  setTheme(document.documentElement.dataset.theme || 'light');
   updateClock();
   setInterval(updateClock, 1000);
 
@@ -347,4 +346,3 @@ if (document.readyState === 'loading') {
 } else {
   initShell();
 }
-

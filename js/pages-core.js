@@ -4,9 +4,9 @@ function renderOverview() {
   const now = new Date();
   const dateLabel = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
   const loadSeries = [
-    { name: '电负荷', color: 'var(--c-3)', values: electricityDemand, area: true },
+    { name: '电负荷', color: 'var(--c-1)', values: electricityDemand, area: true },
     { name: '热负荷', color: 'var(--c-2)', values: heatDemand, area: false },
-    { name: '冷负荷', color: 'var(--c-water)', values: coolingDemand, area: false },
+    { name: '冷负荷', color: 'var(--c-3)', values: coolingDemand, area: false },
   ];
   const loadChart = chartLine({
     labels: HOURS,
@@ -39,8 +39,8 @@ function renderOverview() {
     <section class="hero">
       <div class="hero-copy">
         <div class="hero-kicker"><span></span>稳态运行态势 · ${dateLabel}</div>
-        <h2>让每一条演化路径，<br>都落在<span class="hero-em">稳态</span>之上。</h2>
-        <p>以动态演化图谱为中枢，贯通“状态感知—图谱推演—方案优化—知识沉淀”的在线闭环，为矿山综合能源系统在多模态协同演化下的安全、经济、低碳运行提供决策支撑。</p>
+        <h2>矿山综合能源系统<br><span class="hero-em">稳态运行优化</span></h2>
+        <p>面向设备、负荷与环境协同演化的运行优化原型，集成动态演化图谱、稳态进化求解、优化知识沉淀与仿真验证，展示从状态感知到方案生成的完整流程。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/optimization">${iconSvg('play')}启动稳态进化</a>
           <a class="btn btn-ghost" href="#/dispatch">查看今日方案${iconSvg('arrow-right')}</a>
@@ -54,7 +54,7 @@ function renderOverview() {
       </div>
       <div class="hero-panel">
         <div class="hero-panel-head"><span>STEADY INDEX</span>${pill('实时计算', 'good')}</div>
-        <div class="hero-ring">${chartRing(92.6, { label: '稳态指数', color: 'var(--c-1)' })}</div>
+        <div class="hero-ring">${chartRing(92.6, { label: '稳态指数', color: 'var(--accent)' })}</div>
         <p class="hero-panel-note">系统处于安全、经济、低碳的稳态运行区间</p>
         <div class="hero-panel-stats">
           <div><span>供能连续</span><strong>99.98<small>%</small></strong></div>
@@ -328,8 +328,9 @@ function paintForecast(root) {
 
 function corrColor(value) {
   const abs = Math.abs(value);
-  if (value >= 0) return `rgba(79, 224, 182, ${(0.06 + abs * 0.62).toFixed(2)})`;
-  return `rgba(244, 184, 96, ${(0.06 + abs * 0.62).toFixed(2)})`;
+  const strength = Math.round(10 + abs * 62);
+  if (value >= 0) return `color-mix(in srgb, var(--c-1) ${strength}%, transparent)`;
+  return `color-mix(in srgb, var(--c-2) ${strength}%, transparent)`;
 }
 
 function renderPerception() {
@@ -596,4 +597,3 @@ function bindPerception(view) {
     });
   }
 }
-

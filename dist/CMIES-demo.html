@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light" data-app="energy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>系统总览 · 稳态智擎</title>
   <meta name="description" content="矿山综合能源系统稳态运行优化原型系统：动态演化图谱、稳态进化优化、双层知识图谱与仿真验证。">
-  <meta name="theme-color" content="#07110f">
+  <meta name="theme-color" content="#fffaf4">
   <script>
     try {
-      const savedTheme = localStorage.getItem('cmies-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+      const savedTheme = localStorage.getItem('cmies-theme-paper-bright');
+      document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
     } catch (e) {}
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234fe0b6'/%3E%3Cpath d='M8 27.5 15.5 16 21 24 26.5 18.5 33 27.5' fill='none' stroke='%2306110d' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='12' r='2.8' fill='%2306110d'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23d95b29'/%3E%3Cpath d='M8 27.5 15.5 16 21 24 26.5 18.5 33 27.5' fill='none' stroke='%23fffaf4' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='12' r='2.8' fill='%23fffaf4'/%3E%3C/svg%3E">
   <style>
 /* ==========================================================================
    稳态智擎 · 矿山综合能源系统稳态运行优化原型系统
@@ -1680,6 +1680,612 @@ img, svg { display: block; }
 }
 
 </style>
+  <style>
+/* ==========================================================================
+   橘红纸感主题：暖白纸面、深褐墨色、低饱和橘红与赭石
+   默认使用浅色，同时保留克制的深色模式。
+   ========================================================================== */
+
+:root {
+  --font-num: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f0e8;
+  --bg-2: #f0e8dc;
+  --surface: #fffdf9;
+  --surface-2: #f3ebe0;
+  --surface-3: #e9dfd0;
+  --text: #241e1a;
+  --text-2: #4e443d;
+  --muted: #776c64;
+  --faint: #9d9289;
+  --border: rgba(62, 44, 34, .14);
+  --border-strong: rgba(62, 44, 34, .25);
+  --track: rgba(62, 44, 34, .085);
+  --accent-2: #b97830;
+  --danger: #a8472e;
+  --good: #5f7a4f;
+  --shadow: 0 18px 45px rgba(76, 50, 30, .09);
+  --shadow-soft: 0 8px 24px rgba(76, 50, 30, .06);
+  --grid: rgba(62, 44, 34, .07);
+  --glass: rgba(246, 240, 232, .95);
+  --hub-g1: #f3ebe0;
+  --hub-g2: #fffdf9;
+  --btn-primary-text: #fffaf4;
+  --tooltip-bg: #2b211b;
+  --scrim: rgba(38, 28, 21, .38);
+  --c-1: #4e79a7;
+  --c-2: #f28e2b;
+  --c-3: #76b7b2;
+  --c-4: #e15759;
+  --c-5: #b07aa1;
+  --c-6: #c9a83a;
+  --c-7: #9c755f;
+  --c-electric: #4e79a7;
+  --c-solar: #f2a03d;
+  --c-gas: #b07aa1;
+  --c-mint: #59a14f;
+  --c-water: #6fafd0;
+  --c-amber: #d9ae3e;
+  --c-sky: #a0cbe8;
+  --c-rose: #e15759;
+  --lane-bg: #f8ecdf;
+  --chip-bg: #fff8f0;
+  --kg-pattern-bg: #f7ebdf;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1916;
+  --bg-2: #241d19;
+  --surface: #29211c;
+  --surface-2: #30261f;
+  --surface-3: #392c24;
+  --text: #f0e7de;
+  --text-2: #cbc0b6;
+  --muted: #a89b90;
+  --faint: #86796f;
+  --border: rgba(238, 224, 208, .14);
+  --border-strong: rgba(238, 224, 208, .26);
+  --track: rgba(238, 224, 208, .08);
+  --accent-2: #e0a462;
+  --danger: #de7d67;
+  --good: #a4b98c;
+  --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, .2);
+  --grid: rgba(238, 224, 208, .06);
+  --glass: rgba(30, 25, 22, .94);
+  --hub-g1: #33271f;
+  --hub-g2: #28201b;
+  --btn-primary-text: #1f1712;
+  --tooltip-bg: #100c09;
+  --scrim: rgba(8, 5, 3, .55);
+  --c-1: #82a8d6;
+  --c-2: #f4a65c;
+  --c-3: #8dccc7;
+  --c-4: #ee8586;
+  --c-5: #c7a1bd;
+  --c-6: #dbbe62;
+  --c-7: #be9c86;
+  --c-electric: #82a8d6;
+  --c-solar: #f2b15f;
+  --c-gas: #c7a1bd;
+  --c-mint: #8dcb85;
+  --c-water: #8bc3e0;
+  --c-amber: #e8ca6e;
+  --c-sky: #b2d8f0;
+  --c-rose: #ee8586;
+  --lane-bg: #2e241e;
+  --chip-bg: #3b2f26;
+  --kg-pattern-bg: #392d24;
+}
+
+:root[data-app="energy"][data-theme="light"] {
+  --bg: #fffaf4;
+  --bg-2: #fbf3e9;
+  --surface: #ffffff;
+  --surface-2: #fcf6ed;
+  --surface-3: #f6ecdf;
+  --text: #2a211c;
+  --text-2: #5c4c43;
+  --muted: #88776c;
+  --faint: #ac9c91;
+  --border: rgba(87, 60, 40, .12);
+  --border-strong: rgba(87, 60, 40, .22);
+  --track: rgba(87, 60, 40, .075);
+  --accent: #d95b29;
+  --accent-strong: #b0461f;
+  --accent-soft: rgba(217, 91, 41, .12);
+  --accent-2: #e29a45;
+  --danger: #b94d33;
+  --shadow: 0 14px 36px rgba(76, 50, 30, .07);
+  --shadow-soft: 0 4px 16px rgba(76, 50, 30, .05);
+  --grid: rgba(87, 60, 40, .06);
+  --glass: rgba(255, 251, 246, .96);
+  --hub-g1: #fff5e9;
+  --hub-g2: #ffffff;
+  --c-1: #3f72b5;
+  --c-2: #e58a2d;
+  --c-3: #5fa9a4;
+  --c-4: #d95357;
+  --c-5: #a66e9a;
+  --c-6: #c3a134;
+  --c-7: #946a54;
+  --c-electric: #3f72b5;
+  --c-solar: #e89a36;
+  --c-gas: #a66e9a;
+  --c-mint: #4f9b48;
+  --c-water: #6fb3d8;
+  --c-amber: #d8ab36;
+  --c-sky: #7fb5dd;
+  --c-rose: #d95357;
+  --lane-bg: #fdf3e7;
+  --chip-bg: #fffaf3;
+  --kg-pattern-bg: #fbf0e4;
+}
+:root[data-app="fault"][data-theme="light"] {
+  --accent: #c2532c;
+  --accent-strong: #973b1d;
+  --accent-soft: rgba(194, 83, 44, .12);
+}
+:root[data-app="energy"][data-theme="dark"] {
+  --accent: #e7a07d;
+  --accent-strong: #f0b79d;
+  --accent-soft: rgba(231, 160, 125, .15);
+}
+:root[data-app="fault"][data-theme="dark"] {
+  --accent: #e7a07d;
+  --accent-strong: #f0b79d;
+  --accent-soft: rgba(231, 160, 125, .15);
+}
+
+html, body { background: var(--bg); }
+body { font-size: 15px; line-height: 1.62; }
+body::before, body::after, .ambient, .sidebar-contour { display: none !important; }
+.tone-good { --tone: var(--good) !important; }
+
+/* 去除高饱和装饰与“仪表盘”式光效 */
+.brand-mark { box-shadow: none !important; }
+.brand-mark svg rect { fill: var(--accent) !important; }
+.brand-copy strong { font-size: 21px !important; letter-spacing: .04em !important; font-weight: 600 !important; }
+.brand-copy small, .card-eyebrow, .heading-eyebrow, .hero-kicker, .hero-panel-head,
+.about-side-label, .research-en, .footer-mid, .sidebar-contour, .steady-live,
+.topbar .live-chip { display: none !important; }
+
+.app { background: var(--bg); }
+.sidebar { background: var(--surface) !important; border-right: 1px solid var(--border); }
+.topbar {
+  background: var(--glass) !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  height: 76px;
+}
+.heading h1 { font-size: 24px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.main { background: var(--bg); }
+.view { padding-top: 28px; }
+.app-footer { border-top: 1px solid var(--border); padding-top: 18px; color: var(--faint); font-size: 11px; }
+
+.nav-section { font-size: 11px !important; letter-spacing: .04em !important; color: var(--faint) !important; }
+.nav-item { height: 43px; font-size: 14px !important; color: var(--text-2); border-radius: 8px; }
+.nav-item:hover { background: var(--surface-2) !important; }
+.nav-item.is-active { background: var(--accent-soft) !important; color: var(--text) !important; }
+.nav-item.is-active::before { background: var(--accent) !important; box-shadow: none !important; }
+.nav-ico { width: 19px; height: 19px; }
+.nav-item .nav-ico { color: var(--muted); }
+.nav-item.is-active .nav-ico { color: var(--accent); }
+
+.mine-card, .steady-widget { background: var(--surface-2) !important; border-color: var(--border) !important; box-shadow: none !important; }
+.mine-label { font-size: 11px !important; }
+.mine-card strong { font-size: 13px !important; }
+.steady-head { font-size: 11px !important; }
+.steady-copy strong { font-size: 13px !important; }
+.steady-copy small { font-size: 11px !important; }
+.sidebar-meta { font-size: 10.5px !important; }
+.sidebar-status { font-size: 10.5px !important; }
+.mine-live, .live-dot, .device-select-dot, .badge-dot { box-shadow: none !important; }
+
+.card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  box-shadow: var(--shadow-soft) !important;
+  padding: 23px !important;
+}
+.card::after { display: none !important; }
+.card-head { margin-bottom: 16px; }
+.card-head h3 { font-size: 20px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.card-head p { font-size: 13px !important; line-height: 1.6 !important; color: var(--muted); }
+.card p { font-size: 12.5px !important; line-height: 1.65 !important; }
+.card small { line-height: 1.45; }
+small { font-size: 11px !important; }
+.card-tools { gap: 9px; }
+.chip {
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+  font-size: 12px !important;
+  height: 30px;
+  border-radius: 8px;
+}
+.chip .icon { color: var(--muted); }
+.pill { font-size: 11.5px !important; min-height: 25px; border-radius: 7px; }
+.btn { font-size: 13px !important; height: 40px; border-radius: 8px; }
+.btn-primary {
+  background: var(--accent) !important;
+  color: var(--btn-primary-text) !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover { background: var(--accent-strong) !important; box-shadow: none !important; }
+.btn-soft { background: var(--accent-soft) !important; border-color: color-mix(in srgb, var(--accent) 24%, var(--border)) !important; color: var(--accent) !important; }
+.btn-ghost { background: transparent !important; border-color: var(--border) !important; }
+.btn-sm { height: 32px; font-size: 12px !important; }
+.icon-btn { background: var(--surface) !important; border-color: var(--border) !important; border-radius: 8px; }
+.segmented { background: var(--surface-2) !important; border-color: var(--border) !important; border-radius: 8px; }
+.segmented button { font-size: 12px !important; height: 27px; }
+.segmented button.is-active { box-shadow: none !important; background: var(--surface) !important; color: var(--accent) !important; }
+.link-arrow { font-size: 12px !important; }
+.device-select { background: var(--surface) !important; border-color: var(--border) !important; }
+.device-select-copy small { font-size: 10px !important; }
+.device-select-copy strong { font-size: 12px !important; }
+.device-select code { font-size: 10px !important; background: var(--surface-2) !important; }
+.clock strong { font-size: 17px !important; }
+.clock small { font-size: 10.5px !important; }
+.tour-pill { background: var(--surface-2) !important; border-color: var(--border) !important; color: var(--text-2) !important; font-size: 11px !important; }
+
+.lead-bar { background: var(--surface) !important; box-shadow: none !important; padding: 16px 18px; }
+.lead-copy strong { font-size: 15px !important; font-weight: 600 !important; }
+.lead-copy p { font-size: 13px !important; line-height: 1.6 !important; }
+.lead-icon { width: 40px; height: 40px; }
+.fault-select-wrap { background: var(--surface-2) !important; border-color: var(--border) !important; height: 32px; font-size: 11px !important; }
+.fault-select-wrap select { font-size: 12px !important; }
+
+.hero {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  padding: 30px !important;
+  min-height: 0 !important;
+}
+.hero::before, .hero::after { display: none !important; }
+.about-hero {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  padding: 30px !important;
+}
+.about-hero::after { display: none !important; }
+.about-hero-side { background: var(--surface-2) !important; border-color: var(--border) !important; backdrop-filter: none !important; box-shadow: none !important; }
+.hero h2 { font-size: 38px !important; line-height: 1.35 !important; letter-spacing: 0 !important; font-weight: 600 !important; }
+.hero-copy > p { font-size: 14.5px !important; line-height: 1.85 !important; margin: 16px 0 20px !important; color: var(--text-2) !important; }
+.hero-actions .btn { height: 43px; }
+.hero-meta { font-size: 12px !important; gap: 16px !important; margin-top: 18px !important; }
+.hero-meta b { font-size: 13px !important; }
+.hero-panel {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 13px !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  padding: 18px !important;
+}
+.hero-panel-note { font-size: 12px !important; line-height: 1.6 !important; }
+.hero-panel-stats { border-top-color: var(--border) !important; margin-top: 12px !important; padding-top: 12px !important; }
+.hero-panel-stats span { font-size: 11px !important; }
+.hero-panel-stats strong { font-size: 19px !important; }
+.hero-signal-row { font-size: 11px !important; padding: 8px 10px !important; }
+.hero-diagnosis-top strong { font-size: 13px !important; }
+.hero-device-code { font-size: 10px !important; }
+.hero-fault-pill { font-size: 10px !important; }
+
+.kpi-grid { gap: 15px !important; }
+.kpi-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  min-height: 142px;
+  padding: 17px 17px 14px !important;
+}
+.kpi-card::before { display: none !important; }
+.kpi-label { font-size: 12px !important; }
+.kpi-icon { width: 32px; height: 32px; border-radius: 8px; }
+.kpi-value { margin-top: 12px !important; }
+.kpi-value .num { font-size: 32px !important; font-weight: 600 !important; }
+.kpi-grid.cols-6 .kpi-value .num { font-size: 30px !important; }
+.kpi-unit { font-size: 12px !important; }
+.kpi-bottom { margin-top: 12px !important; padding-right: 0 !important; flex-wrap: wrap !important; }
+.kpi-grid.cols-6 .kpi-bottom { padding-right: 0 !important; }
+.kpi-delta { font-size: 11px !important; }
+.kpi-hint { font-size: 11px !important; }
+.kpi-spark { display: none !important; }
+
+.legend { font-size: 12px !important; gap: 13px; }
+.chart-axis-text { font-size: 12px !important; }
+.chart-axis-title { font-size: 12px !important; }
+.chart-foot { font-size: 11px !important; line-height: 1.5; color: var(--muted); }
+.chart-gridline { stroke: var(--grid); }
+.radar-label { font-size: 11px !important; }
+.signal-marker-label { font-size: 9.5px !important; }
+.topo-lane { fill: var(--lane-bg) !important; }
+.topo-chip-bg { fill: var(--chip-bg) !important; }
+.kg-pattern-bg { fill: var(--kg-pattern-bg) !important; stroke: var(--border) !important; }
+.topo-hub { stroke: var(--border) !important; }
+.flow-node-core { stroke: var(--surface) !important; }
+.co-center { stroke: var(--border) !important; }
+.gradcam-legend > i { background: linear-gradient(90deg, #f6f3eb, #f1dbcd, #e6b698, #d38057, #b85330, #8b3a24) !important; }
+:root[data-theme="dark"] .gradcam-legend > i { background: linear-gradient(90deg, #1f1914, #402a20, #6c3b28, #9e4e2e, #d17646, #eca77c) !important; }
+.flow-edge-label { font-size: 11px !important; }
+.flow-node-name { font-size: 12px !important; }
+.flow-node-prob { font-size: 10.5px !important; }
+.flow-node-code { font-size: 12.5px !important; }
+
+.data-table { font-size: 13px !important; }
+.data-table th { font-size: 11.5px !important; padding: 10px 9px !important; }
+.data-table td { font-size: 12.5px !important; padding: 12px 9px !important; }
+.table-foot { font-size: 11px !important; }
+.method-name, .score-cell b, .confidence-cell b, .scenario-id b { font-size: 10.5px !important; }
+
+/* ---- 稳态智擎 · 专属 ---- */
+.event-tag { font-size: 10px !important; height: 20px; }
+.event-head strong { font-size: 13px !important; }
+.event-time { font-size: 11px !important; }
+.event-content p, .event-content .card p { font-size: 12px !important; }
+.event-foot { font-size: 10.5px !important; }
+.scenario-mini { font-size: 11.5px !important; }
+.scenario-mini b { font-size: 11px !important; }
+.scenario-path { font-size: 11.5px !important; }
+.scenario-path strong { font-size: 12px !important; }
+.mini-stats span { font-size: 10.5px !important; }
+.mini-stats strong { font-size: 24px !important; }
+.mini-chart-head { font-size: 11px !important; }
+.knowledge-tags span { font-size: 10.5px !important; }
+.knowledge-mini-foot { font-size: 10.5px !important; }
+.device-main strong { font-size: 13px !important; }
+.device-main small { font-size: 11px !important; }
+.device-health b { font-size: 17px !important; }
+.device-health small { font-size: 10px !important; }
+.asset-title h3 { font-size: 18px !important; }
+.asset-group { font-size: 10px !important; }
+.asset-note { font-size: 12px !important; }
+.asset-metric span { font-size: 10.5px !important; }
+.asset-metric strong { font-size: 25px !important; }
+.asset-metric strong.small { font-size: 13px !important; }
+.signal-chip span { font-size: 10px !important; }
+.signal-chip strong { font-size: 12px !important; }
+.env-head { font-size: 10px !important; }
+.env-value { font-size: 22px !important; }
+.env-delta { font-size: 10px !important; }
+.corr-cell { font-size: 10.5px !important; }
+.corr-col, .corr-row { font-size: 9.5px !important; }
+.corr-insights > div { font-size: 11px !important; }
+.channel-main strong { font-size: 12px !important; }
+.channel-main small { font-size: 10.5px !important; }
+.channel-rate strong { font-size: 11px !important; }
+.channel-rate small { font-size: 9.5px !important; }
+.channel-foot { font-size: 10.5px !important; }
+.topo-name { font-size: 15px !important; }
+.topo-value { font-size: 12px !important; }
+.topo-hub-title { font-size: 21px !important; }
+.topo-hub-sub { font-size: 11.5px !important; }
+.topo-chip-name { font-size: 12px !important; }
+.topo-chip-value { font-size: 10.5px !important; }
+.topo-hub-status { font-size: 11px !important; }
+.topo-hub-foot { font-size: 11px !important; }
+.topo-hub-note { font-size: 9.5px !important; }
+.topo-foot { font-size: 10.5px !important; }
+.node-profile-title h3 { font-size: 18px !important; }
+.node-profile-title span { font-size: 10px !important; }
+.node-attr-head { font-size: 10.5px !important; }
+.outgoing-row { font-size: 11.5px !important; }
+.outgoing-row b { font-size: 10.5px !important; }
+.graph-legend { font-size: 11px !important; }
+.graph-foot { font-size: 10.5px !important; }
+.graph-health span { font-size: 10px !important; }
+.graph-health strong { font-size: 12px !important; }
+.compact-log-item p { font-size: 11.5px !important; }
+.kg-label, .kg-pattern-label { font-size: 13px !important; }
+.kg-code { font-size: 12px !important; }
+.kg-focus-desc { font-size: 11.5px !important; }
+.kg-linked-row { font-size: 11px !important; }
+.kg-transfer-status { font-size: 10px !important; }
+.pipeline-head h3 { font-size: 18px !important; }
+.pipeline-note { font-size: 11px !important; }
+.pipe-copy strong { font-size: 13px !important; }
+.pipe-copy p { font-size: 11px !important; }
+.pipe-copy small { font-size: 10px !important; }
+.scenario-code { font-size: 16px !important; }
+.scenario-focus-title h3 { font-size: 17px !important; }
+.scenario-desc { font-size: 12px !important; }
+.feature-chips span { font-size: 10.5px !important; }
+.scenario-metrics-mini span { font-size: 9.5px !important; }
+.scenario-metrics-mini strong { font-size: 15px !important; }
+.quality-grid span { font-size: 10px !important; }
+.quality-note { font-size: 10px !important; }
+.co-name { font-size: 12px !important; }
+.co-center-title { font-size: 12px !important; }
+.co-center-sub { font-size: 9.5px !important; }
+.transfer-chips span { font-size: 10.5px !important; }
+.evidence-item strong { font-size: 12.5px !important; }
+.evidence-item span { font-size: 10px !important; }
+.evidence-item p { font-size: 12px !important; }
+.method-row, .missing-bar-row { font-size: 12px !important; }
+.method-row > b, .missing-bar-row b { font-size: 11.5px !important; }
+.method-row > small { font-size: 10.5px !important; }
+.conclusion-list p { font-size: 12px !important; }
+.method-note p { font-size: 12px !important; }
+.ablation-name { font-size: 12px !important; }
+.ablation-note, .sim-note { font-size: 10.5px !important; }
+.benefit-label { font-size: 12px !important; }
+.benefit-card > small { font-size: 10.5px !important; }
+.schedule-label { font-size: 11px !important; }
+.schedule-hour { font-size: 9.5px !important; }
+.plan-switch-name { font-size: 12px !important; }
+.plan-switch-meta { font-size: 10px !important; }
+.instruction-row { font-size: 11.5px !important; }
+.instruction-row b { font-size: 11px !important; }
+.constraint-item strong { font-size: 11.5px !important; }
+.constraint-item small { font-size: 10px !important; }
+.dispatch-hour-head strong { font-size: 22px !important; }
+.dispatch-insight span { font-size: 10px !important; }
+.dispatch-insight strong { font-size: 16px !important; }
+.dispatch-insight em { font-size: 9.5px !important; }
+.scale-bars > div { font-size: 10.5px !important; }
+.scale-bars b { font-size: 10px !important; }
+.lab-control-head span { font-size: 12px !important; }
+.lab-control-head output { font-size: 12px !important; }
+.lab-scale { font-size: 9.5px !important; }
+.lab-fault-row label { font-size: 12px !important; }
+.lab-fault-row select { font-size: 12px !important; }
+.lab-fault-row > span { font-size: 10.5px !important; }
+.preset-card strong { font-size: 11.5px !important; }
+.preset-card small { font-size: 10px !important; }
+.lab-hint-panel strong { font-size: 11px !important; }
+.lab-hint-panel small { font-size: 9.5px !important; }
+.about-hero h2 { font-size: 36px !important; line-height: 1.4 !important; font-weight: 600 !important; }
+.about-hero-copy > p { font-size: 14px !important; line-height: 1.8 !important; }
+.about-meta { font-size: 12px !important; }
+.about-goal > p { font-size: 14px !important; }
+.research-card h4 { font-size: 14px !important; }
+.research-card p { font-size: 12.5px !important; }
+.research-tags span { font-size: 10.5px !important; }
+.question-item h4 { font-size: 12.5px !important; }
+.question-item p { font-size: 12px !important; }
+.innovation-item h4 { font-size: 12.5px !important; }
+.innovation-item p { font-size: 12px !important; }
+.timeline-year strong { font-size: 26px !important; }
+.timeline-card p { font-size: 12px !important; }
+.timeline-card small { font-size: 10.5px !important; }
+.outcome-item > strong { font-size: 12.5px !important; }
+.outcome-item > p { font-size: 10.5px !important; }
+.about-disclaimer { font-size: 12px !important; }
+
+/* ---- 故障智诊 · 专属 ---- */
+.equip-code { font-size: 10px !important; }
+.equip-health b { font-size: 18px !important; }
+.equip-card h4 { font-size: 13px !important; }
+.equip-card p { font-size: 10.5px !important; }
+.equip-diagnosis { font-size: 10.5px !important; }
+.snapshot-code { font-size: 10px !important; }
+.snapshot-identity h4 { font-size: 16px !important; }
+.snapshot-identity p { font-size: 11px !important; }
+.snapshot-quality span { font-size: 9.5px !important; }
+.snapshot-quality strong { font-size: 13px !important; }
+.prob-row { font-size: 11.5px !important; }
+.prob-row b { font-size: 10.5px !important; }
+.contrib-row { font-size: 11px !important; }
+.contrib-row b { font-size: 10.5px !important; }
+.scale-head { font-size: 11px !important; }
+.snapshot-tags { gap: 6px; }
+.sensor-main strong { font-size: 12.5px !important; }
+.sensor-main small { font-size: 10.5px !important; }
+.sensor-foot { font-size: 10.5px !important; }
+.rate-name { font-size: 11.5px !important; }
+.rate-fs, .rate-duration { font-size: 10.5px !important; }
+.rate-foot { font-size: 10.5px !important; }
+.monitor-stat span { font-size: 10.5px !important; }
+.monitor-stat strong { font-size: 19px !important; }
+.monitor-stat small { font-size: 9.5px !important; }
+.peak-code { font-size: 10px !important; }
+.peak-row strong { font-size: 11.5px !important; }
+.peak-row small { font-size: 10px !important; }
+.peak-observed { font-size: 11px !important; }
+.bearing-meta span { font-size: 10.5px !important; }
+.bearing-meta b { font-size: 11.5px !important; }
+.td-stat span { font-size: 11px !important; }
+.td-stat strong { font-size: 22px !important; }
+.fault-insight strong { font-size: 12.5px !important; }
+.fault-insight p { font-size: 12px !important; }
+.model-stage strong { font-size: 13px !important; }
+.model-stage p { font-size: 11px !important; }
+.model-stage small { font-size: 10px !important; }
+.model-foot { font-size: 10.5px !important; }
+.result-copy h3 { font-size: 23px !important; }
+.result-copy p { font-size: 12px !important; }
+.result-metrics span { font-size: 10.5px !important; }
+.result-metrics strong { font-size: 18px !important; }
+.result-rule { font-size: 11px !important; }
+.infer-progress span { font-size: 10px !important; }
+.contrib-note { font-size: 11px !important; }
+.missing-status { font-size: 11.5px !important; }
+.missing-status strong { font-size: 14px !important; }
+.att-grid > div { font-size: 9.5px !important; }
+.att-col, .att-row { font-size: 9.5px !important; }
+.att-legend { font-size: 9.5px !important; }
+.modality-toggle { font-size: 10.5px !important; }
+.modality-toggle small { font-size: 9.5px !important; }
+.modality-hint { font-size: 10.5px !important; }
+.gradcam-wrap, .gradcam-legend { font-size: 10px !important; }
+.time-att-grid > div { font-size: 8.5px !important; }
+.time-att-row { font-size: 9px !important; }
+.evidence-chain .evidence-item p { font-size: 12px !important; }
+.evidence-summary { font-size: 12px !important; }
+.band-row { font-size: 11.5px !important; }
+.band-insight { font-size: 10.5px !important; }
+.counterfactual-name { font-size: 11.5px !important; }
+.counterfactual-row > div { font-size: 10px !important; }
+.counterfactual-row > small { font-size: 9.5px !important; }
+.config-row span, .config-row b { font-size: 11px !important; }
+.confusion-grid > div { font-size: 8.5px !important; }
+.conf-col, .conf-row { font-size: 8px !important; }
+.class-dist-row { font-size: 11.5px !important; }
+.class-dist-row b { font-size: 10.5px !important; }
+.augment-row { font-size: 10.5px !important; }
+.augment-row em { font-size: 10px !important; }
+.sample-meta { font-size: 10.5px !important; }
+.spec-row strong { font-size: 11.5px !important; }
+.spec-row small { font-size: 10px !important; }
+.spec-note { font-size: 10.5px !important; }
+.deploy-step strong { font-size: 12.5px !important; }
+.deploy-step p { font-size: 11px !important; }
+.code-block { font-size: 11px !important; }
+.deploy-note { font-size: 10.5px !important; }
+.model-card-row span, .model-card-row b { font-size: 11px !important; }
+.loss-grid span { font-size: 11px !important; }
+.loss-grid strong { font-size: 12px !important; }
+.loss-grid p { font-size: 11.5px !important; }
+.formula-row span { font-size: 10px !important; }
+.formula-row code { font-size: 10px !important; }
+.about-hero-side p { font-size: 11px !important; }
+
+@media (max-width: 980px) {
+  .hero h2 { font-size: 32px !important; }
+  .about-hero h2 { font-size: 32px !important; }
+  .card-head h3 { font-size: 18px !important; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 14.5px; }
+  .view { padding-top: 18px; }
+  .heading h1 { font-size: 21px !important; }
+  .card { padding: 18px !important; }
+  .card-head h3 { font-size: 17px !important; }
+  .card-head p { font-size: 12px !important; }
+  .hero { padding: 22px !important; }
+  .hero h2 { font-size: 28px !important; }
+  .hero-copy > p { font-size: 13.5px !important; }
+  .about-hero h2 { font-size: 28px !important; }
+  .kpi-value .num { font-size: 28px !important; }
+  .kpi-grid.cols-6 .kpi-value .num { font-size: 27px !important; }
+  .kpi-card { min-height: 132px; padding: 14px !important; }
+}
+
+@media (max-width: 520px) {
+  .card-head h3 { font-size: 16px !important; }
+  .hero h2 { font-size: 26px !important; }
+  .kpi-value .num { font-size: 25px !important; }
+  .kpi-grid.cols-6 .kpi-value .num { font-size: 24px !important; }
+  .chart-axis-text { font-size: 11px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#view">跳到主要内容</a>
@@ -1762,9 +2368,6 @@ img, svg { display: block; }
         <a class="nav-item" data-page="lab" href="#/lab">
           <span class="nav-ico" data-icon="flask"></span><span>仿真实验室</span>
         </a>
-        <a class="nav-item" data-page="about" href="#/about">
-          <span class="nav-ico" data-icon="info"></span><span>项目概览</span>
-        </a>
       </nav>
 
       <div class="sidebar-foot">
@@ -1776,7 +2379,6 @@ img, svg { display: block; }
           </div>
         </div>
         <div class="sidebar-meta">
-          <span>国自然面上项目 · 2027—2030</span>
           <span class="sidebar-status"><i class="live-dot"></i>图谱在线 · 同步 42 ms</span>
         </div>
       </div>
@@ -1938,7 +2540,7 @@ function mulberry32(seed) {
 
 const appState = {
   page: 'overview',
-  theme: document.documentElement.dataset.theme || 'dark',
+  theme: document.documentElement.dataset.theme || 'light',
   horizon: '日前',
   energy: '电',
   graphScale: '日前',
@@ -2422,48 +3024,6 @@ const assetCapacities = [
   ['地源热泵', '2.4 MWth', '1.6 MWth'],
   ['燃气锅炉', '6.0 MWth', '1.2 MWth'],
   ['储电 / 储热', '4 MWh / 8 MWh', '9.6 MWh'],
-];
-
-/* ----------------------------- 项目概览 ----------------------------- */
-
-const researchContents = [
-  {
-    no: '01', title: '矿山多模态协同演化规律与动态图谱构建',
-    en: 'MULTIMODAL CO-EVOLUTION & DYNAMIC GRAPH',
-    text: '分析设备退化、负荷波动与环境变化之间的驱动关系、统计关联和时序共变模式；构建轻量化、多时间尺度的动态演化图谱，并实现在线增量更新。',
-    tags: ['因果发现', '动态图神经网络', '在线贝叶斯'],
-  },
-  {
-    no: '02', title: '面向协同演化动态的稳态进化优化算法设计',
-    en: 'STEADY-STATE EVOLUTIONARY OPTIMIZATION',
-    text: '将联合概率分布降维为典型场景图，为场景节点分配子种群，设计跨种群精英迁移与解结构相似性保持机制，生成平滑衔接的运行方案簇。',
-    tags: ['场景图', '种群协同', '平稳过渡'],
-  },
-  {
-    no: '03', title: '稳态进化优化知识的自主积累与搜索引导',
-    en: 'KNOWLEDGE ACCUMULATION & TRANSFER',
-    text: '构建与演化图谱拓扑同构的双层优化知识图谱，凝练可迁移搜索模式，基于图拓扑主动迁移，并建立置信度评估与自主演化规则。',
-    tags: ['双层知识图谱', '知识迁移', '置信度演化'],
-  },
-  {
-    no: '04', title: '典型矿山综合能源系统的集成验证与示范应用',
-    en: 'INTEGRATED VALIDATION & DEMONSTRATION',
-    text: '构建多模态耦合仿真环境，集成动态图谱、稳态优化与知识管理模块，形成“状态感知—图谱推演—方案优化—知识沉淀”闭环。',
-    tags: ['数值仿真', '闭环决策', '示范验证'],
-  },
-];
-
-const innovations = [
-  { no: '01', title: '演化知识图谱驱动的多模态协同建模方法', text: '以轻量化、多时间尺度的动态演化知识图谱，对“设备—负荷—环境”非线性耦合与延时反馈进行可解释、可推演的结构化表征。' },
-  { no: '02', title: '动态场景图引导的稳态协同进化优化范式', text: '将概率场景图直接作为搜索环境，为状态节点关联子种群，协同优化多条演化路径，实现长期动态中的搜索连续性与平滑过渡。' },
-  { no: '03', title: '模态与知识双图谱拓扑同构的调控机制', text: '构建与演化图谱拓扑同构的双层优化知识图谱，将优化经验锚定于物理场景节点，形成“场景驱动搜索、搜索凝练知识、知识反哺搜索”的闭环。' },
-];
-
-const planYears = [
-  { year: '2027', label: '演化建模', text: '多源数据融合与标准化；多模态耦合分析；动态演化图谱原型；在线增量更新验证。', output: '论文 5 篇 · 专利 1 项' },
-  { year: '2028', label: '进化求解', text: '典型场景图生成；种群协同进化框架；跨种群精英迁移；多场景并行求解器。', output: '论文 5 篇 · 专利 2 项 · 软著 2 项' },
-  { year: '2029', label: '知识进化', text: '双层知识图谱；图神经网络主动迁移；置信度评估与自主演化；知识引导搜索。', output: '论文 6 篇 · 专利 3 项' },
-  { year: '2030', label: '集成验证', text: '多模态仿真环境；协同决策软件架构；长周期对比实验；典型矿山示范应用。', output: '论文 4 篇 · 专利 4 项 · 软著 3 项' },
 ];
 
 const demoNotifications = [
@@ -3177,9 +3737,9 @@ function renderOverview() {
   const now = new Date();
   const dateLabel = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
   const loadSeries = [
-    { name: '电负荷', color: 'var(--c-3)', values: electricityDemand, area: true },
+    { name: '电负荷', color: 'var(--c-1)', values: electricityDemand, area: true },
     { name: '热负荷', color: 'var(--c-2)', values: heatDemand, area: false },
-    { name: '冷负荷', color: 'var(--c-water)', values: coolingDemand, area: false },
+    { name: '冷负荷', color: 'var(--c-3)', values: coolingDemand, area: false },
   ];
   const loadChart = chartLine({
     labels: HOURS,
@@ -3212,8 +3772,8 @@ function renderOverview() {
     <section class="hero">
       <div class="hero-copy">
         <div class="hero-kicker"><span></span>稳态运行态势 · ${dateLabel}</div>
-        <h2>让每一条演化路径，<br>都落在<span class="hero-em">稳态</span>之上。</h2>
-        <p>以动态演化图谱为中枢，贯通“状态感知—图谱推演—方案优化—知识沉淀”的在线闭环，为矿山综合能源系统在多模态协同演化下的安全、经济、低碳运行提供决策支撑。</p>
+        <h2>矿山综合能源系统<br><span class="hero-em">稳态运行优化</span></h2>
+        <p>面向设备、负荷与环境协同演化的运行优化原型，集成动态演化图谱、稳态进化求解、优化知识沉淀与仿真验证，展示从状态感知到方案生成的完整流程。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/optimization">${iconSvg('play')}启动稳态进化</a>
           <a class="btn btn-ghost" href="#/dispatch">查看今日方案${iconSvg('arrow-right')}</a>
@@ -3227,7 +3787,7 @@ function renderOverview() {
       </div>
       <div class="hero-panel">
         <div class="hero-panel-head"><span>STEADY INDEX</span>${pill('实时计算', 'good')}</div>
-        <div class="hero-ring">${chartRing(92.6, { label: '稳态指数', color: 'var(--c-1)' })}</div>
+        <div class="hero-ring">${chartRing(92.6, { label: '稳态指数', color: 'var(--accent)' })}</div>
         <p class="hero-panel-note">系统处于安全、经济、低碳的稳态运行区间</p>
         <div class="hero-panel-stats">
           <div><span>供能连续</span><strong>99.98<small>%</small></strong></div>
@@ -3501,8 +4061,9 @@ function paintForecast(root) {
 
 function corrColor(value) {
   const abs = Math.abs(value);
-  if (value >= 0) return `rgba(79, 224, 182, ${(0.06 + abs * 0.62).toFixed(2)})`;
-  return `rgba(244, 184, 96, ${(0.06 + abs * 0.62).toFixed(2)})`;
+  const strength = Math.round(10 + abs * 62);
+  if (value >= 0) return `color-mix(in srgb, var(--c-1) ${strength}%, transparent)`;
+  return `color-mix(in srgb, var(--c-2) ${strength}%, transparent)`;
 }
 
 function renderPerception() {
@@ -3769,7 +4330,6 @@ function bindPerception(view) {
     });
   }
 }
-
 
 </script>
   <script>
@@ -4232,8 +4792,8 @@ const SIMILARITY_MATRIX = scenarios.map((_, i) =>
 );
 
 function simColor(v) {
-  const alpha = clamp((v - 0.62) * 1.7, 0.06, 0.62);
-  return `rgba(79, 224, 182, ${alpha.toFixed(2)})`;
+  const strength = Math.round(clamp((v - 0.62) * 170, 10, 80));
+  return `color-mix(in srgb, var(--accent) ${strength}%, transparent)`;
 }
 
 function optChartHtml(gen) {
@@ -4770,7 +5330,7 @@ function renderScheduleHeatmap(currentHour) {
     ${rows
       .map(
         (r) => `<div class="schedule-row"><span class="schedule-label">${r.name}</span>${r.values
-          .map((v, i) => `<span class="schedule-cell ${i === currentHour ? 'is-current' : ''}" style="background:rgba(79,224,182,${(0.05 + clamp(v, 0, 1) * 0.8).toFixed(2)})" data-tip="${esc(r.name + ' · ' + HOURS[i] + ' · 相对出力 ' + Math.round(clamp(v, 0, 1) * 100) + '%')}"></span>`)
+          .map((v, i) => `<span class="schedule-cell ${i === currentHour ? 'is-current' : ''}" style="background:color-mix(in srgb, var(--accent) ${Math.round(6 + clamp(v, 0, 1) * 78)}%, transparent)" data-tip="${esc(r.name + ' · ' + HOURS[i] + ' · 相对出力 ' + Math.round(clamp(v, 0, 1) * 100) + '%')}"></span>`)
           .join('')}</div>`
       )
       .join('')}`;
@@ -5301,7 +5861,7 @@ function bindKnowledge(view) {
 
 </script>
   <script>
-/* 稳态智擎 · 仿真实验室与项目概览 */
+/* 稳态智擎 · 仿真实验室 */
 
 const LAB_FAULT_NAME = { none: '无故障', ws: '水源热泵降效', pv: '光伏逆变器故障', vam: '乏风氧化装置停机' };
 
@@ -5330,7 +5890,7 @@ function labMetrics(p) {
   else if (p.vam >= 0.7) label = '乏风异常';
   else if (p.load > 1.15 && p.heat > 1.15) label = '复合扰动';
   const riskLabel = risk < 35 ? '低' : risk < 55 ? '中' : risk < 75 ? '高' : '极高';
-  const color = risk < 35 ? 'var(--c-1)' : risk < 55 ? 'var(--c-2)' : risk < 75 ? 'var(--c-4)' : 'var(--danger)';
+  const color = risk < 35 ? 'var(--good)' : risk < 55 ? 'var(--c-2)' : risk < 75 ? 'var(--c-4)' : 'var(--danger)';
   const margin = clamp(1 - Math.max(p.load / 1.4, p.heat / 1.4), 0.02, 0.55);
   const prob = clamp(0.04 + (1 - risk / 100) * 0.18, 0.03, 0.22);
   return {
@@ -5608,158 +6168,6 @@ function bindLab(view) {
   });
 }
 
-/* ----------------------------- 项目概览 ----------------------------- */
-
-function renderAbout() {
-  return `<div class="page about-page">
-    <section class="about-hero">
-      <div class="about-hero-copy">
-        <div class="hero-kicker"><span></span>NSFC 面上项目 · 配套原型系统</div>
-        <h2>面向多模态协同演化的<br><span class="hero-em">矿山综合能源系统</span><br>稳态运行优化</h2>
-        <p>以“演化建模、进化求解、知识学习、应用验证”为主线，回应“设备—负荷—环境”多模态协同演化带来的稳态运行挑战。</p>
-        <div class="about-meta">
-          <span><b>2027</b>—<b>2030</b></span>
-          <span><b>4</b> 项研究内容</span>
-          <span><b>2</b> 个关键科学问题</span>
-          <span><b>1</b> 套原型系统</span>
-        </div>
-      </div>
-      <div class="about-hero-side">
-        <div class="about-emblem">${iconSvg('route')}</div>
-        <div class="about-side-label">SCENARIO → ALGORITHM → KNOWLEDGE</div>
-        <h3>场景驱动搜索<br>搜索凝练知识<br>知识反哺搜索</h3>
-        <p>动态演化图谱 · 稳态进化算法 · 双层优化知识图谱</p>
-      </div>
-    </section>
-
-    <section class="card about-goal">
-      <div class="about-goal-head">
-        <span class="card-eyebrow">RESEARCH OBJECTIVE</span>
-        <h3>研究目标</h3>
-      </div>
-      <p>为矿山综合能源系统在复杂动态环境下的稳态运行提供理论基础。融合设备状态、负荷需求、环境参数等多源异构数据，构建动态演化图谱；设计面向场景图拓扑的种群协同进化机制；构建拓扑同构的双层优化知识图谱；最终完成典型矿山集成验证与示范应用。</p>
-      <div class="goal-tags">
-        <span>演化建模</span><span>进化求解</span><span>知识学习</span><span>应用验证</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <span class="card-eyebrow">RESEARCH CONTENTS</span>
-          <h3>四条研究内容</h3>
-          <p>层层递进：图谱为索引，算法生成方案，知识反哺搜索，集成验证闭环</p>
-        </div>
-        <div class="card-tools">${pill('4 个研究模块', 'info')}</div>
-      </div>
-      <div class="research-grid">
-        ${researchContents
-          .map(
-            (r) => `<article class="research-card">
-              <div class="research-top"><span class="research-no">${r.no}</span><span class="research-line"></span></div>
-              <span class="research-en">${r.en}</span>
-              <h4>${r.title}</h4>
-              <p>${r.text}</p>
-              <div class="research-tags">${r.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-            </article>`
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <section class="card closed-loop-card">
-      <div class="card-head">
-        <div><span class="card-eyebrow">CLOSED-LOOP DECISION</span><h3>“场景—算法—知识”协同决策闭环</h3></div>
-      </div>
-      <div class="closed-loop">
-        ${[
-          ['radio', '状态感知', '多模态数据对齐'],
-          ['share', '图谱推演', '概率场景生成'],
-          ['cpu', '方案优化', '稳态协同进化'],
-          ['book', '知识沉淀', '置信度演化'],
-          ['refresh', '滚动执行', '平滑切换与反馈'],
-        ]
-          .map(
-            (x, i) => `<div class="loop-step"><span class="loop-icon">${iconSvg(x[0])}</span><strong>${x[1]}</strong><small>${x[2]}</small>${i < 4 ? `<span class="loop-arrow">${iconSvg('arrow-right')}</span>` : ''}</div>`
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <div class="grid-12">
-      <section class="card span-6">
-        <div class="card-head">
-          <div><span class="card-eyebrow">KEY SCIENTIFIC QUESTIONS</span><h3>两个关键科学问题</h3></div>
-        </div>
-        <div class="question-list">
-          <div class="question-item">
-            <span class="question-no">Q1</span>
-            <div><h4>多模态协同演化动态对算法稳态收敛进程的破坏机理</h4><p>揭示非周期性、强耦合、网状演化的问题环境如何导致搜索方向失准、种群多样性丧失与历史经验失效。</p></div>
-          </div>
-          <div class="question-item">
-            <span class="question-no">Q2</span>
-            <div><h4>稳态进化中内生性知识的自主积累与跨场景迁移机制</h4><p>在动态演化网络中建立知识自主积累、组织、调用与更新的闭环，使算法具备伴随系统持续学习与自我进化的能力。</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="card span-6">
-        <div class="card-head">
-          <div><span class="card-eyebrow">INNOVATIONS</span><h3>三点创新</h3></div>
-        </div>
-        <div class="innovation-list">
-          ${innovations
-            .map(
-              (x) => `<div class="innovation-item"><span class="innovation-no">${x.no}</span><div><h4>${x.title}</h4><p>${x.text}</p></div></div>`
-            )
-            .join('')}
-        </div>
-      </section>
-    </div>
-
-    <section class="card">
-      <div class="card-head">
-        <div><span class="card-eyebrow">RESEARCH PLAN</span><h3>年度研究计划</h3><p>2027—2030 分阶段推进，逐步形成理论与技术闭环</p></div>
-      </div>
-      <div class="timeline">
-        ${planYears
-          .map(
-            (p) => `<div class="timeline-item">
-              <div class="timeline-year"><strong>${p.year}</strong><span>${p.label}</span></div>
-              <div class="timeline-card"><p>${p.text}</p><small>${p.output}</small></div>
-            </div>`
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <section class="card outcomes-card">
-      <div class="card-head">
-        <div><span class="card-eyebrow">EXPECTED OUTCOMES</span><h3>预期成果</h3></div>
-        <div class="card-tools">${pill('理论 · 技术 · 应用', 'good')}</div>
-      </div>
-      <div class="outcome-grid">
-        ${[
-          ['20', '篇', '高水平论文', '其中一区 / Top / CCF-A 不少于 10 篇'],
-          ['10', '项', '国家发明专利', '围绕图谱、算法与知识调控布局'],
-          ['5', '项', '软件著作权', '形成自主知识产权软件原型'],
-          ['1', '套', '原型系统', '“矿山综合能源系统稳态运行优化软件”'],
-          ['1', '个', '示范应用', '在典型矿山完成集成验证'],
-          ['4 / 20', '名', '人才培养', '博士研究生 4 名 · 硕士研究生 20 名'],
-        ]
-          .map(
-            (o) => `<div class="outcome-item"><div class="outcome-value">${o[0]}<small>${o[1]}</small></div><strong>${o[2]}</strong><p>${o[3]}</p></div>`
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <div class="about-disclaimer">${iconSvg('info')}本原型系统为项目申请书配套演示，页面数值由典型矿山算例仿真生成，仅用于系统功能展示，不代表现场实测结果。</div>
-  </div>`;
-}
-
-function bindAbout() {}
-
 </script>
   <script>
 /* 稳态智擎 · 应用壳层、路由与全局交互 */
@@ -5774,10 +6182,9 @@ const PAGES = {
   knowledge: { title: '优化知识图谱', eyebrow: '知识进化 / KNOWLEDGE GRAPH', render: renderKnowledge, bind: bindKnowledge },
   evaluation: { title: '性能评估', eyebrow: '知识进化 / EVALUATION', render: renderEvaluation, bind: bindEvaluation },
   lab: { title: '仿真实验室', eyebrow: '验证平台 / SIMULATION LAB', render: renderLab, bind: bindLab },
-  about: { title: '项目概览', eyebrow: '验证平台 / PROJECT OVERVIEW', render: renderAbout, bind: bindAbout },
 };
 
-const TOUR_ORDER = ['overview', 'perception', 'evolution', 'scenarios', 'optimization', 'dispatch', 'knowledge', 'evaluation', 'lab', 'about'];
+const TOUR_ORDER = ['overview', 'perception', 'evolution', 'scenarios', 'optimization', 'dispatch', 'knowledge', 'evaluation', 'lab'];
 let pageTimers = [];
 let tourTimer = null;
 let toastCount = 0;
@@ -5844,7 +6251,7 @@ function setTheme(theme) {
   appState.theme = theme;
   document.documentElement.dataset.theme = theme;
   try {
-    localStorage.setItem('cmies-theme', theme);
+    localStorage.setItem('cmies-theme-paper-bright', theme);
   } catch (e) {
     /* 本地存储不可用不影响演示 */
   }
@@ -5892,7 +6299,7 @@ function closeMobileNav() {
 function assetDrawerHtml(asset) {
   const labels = ['8 周前', '7 周前', '6 周前', '5 周前', '4 周前', '3 周前', '2 周前', '本周'];
   const minTrend = Math.max(0, Math.floor((Math.min(...asset.trend) - 6) / 5) * 5);
-  const color = asset.health >= 90 ? 'var(--c-1)' : asset.health >= 86 ? 'var(--c-3)' : 'var(--c-2)';
+  const color = asset.health >= 90 ? 'var(--good)' : asset.health >= 86 ? 'var(--c-3)' : 'var(--c-2)';
   const chart = chartLine({
     labels,
     series: [{ name: asset.metricLabel || '健康度', color, values: asset.trend, area: true }],
@@ -6068,7 +6475,7 @@ function initTooltip() {
 
 function initShell() {
   hydrateIcons(document);
-  setTheme(document.documentElement.dataset.theme || 'dark');
+  setTheme(document.documentElement.dataset.theme || 'light');
   updateClock();
   setInterval(updateClock, 1000);
 
@@ -6111,7 +6518,6 @@ if (document.readyState === 'loading') {
 } else {
   initShell();
 }
-
 
 </script>
 </body>

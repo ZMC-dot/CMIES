@@ -24,7 +24,7 @@ function mulberry32(seed) {
 
 const appState = {
   page: 'overview',
-  theme: document.documentElement.dataset.theme || 'dark',
+  theme: document.documentElement.dataset.theme || 'light',
   horizon: '日前',
   energy: '电',
   graphScale: '日前',
@@ -508,48 +508,6 @@ const assetCapacities = [
   ['地源热泵', '2.4 MWth', '1.6 MWth'],
   ['燃气锅炉', '6.0 MWth', '1.2 MWth'],
   ['储电 / 储热', '4 MWh / 8 MWh', '9.6 MWh'],
-];
-
-/* ----------------------------- 项目概览 ----------------------------- */
-
-const researchContents = [
-  {
-    no: '01', title: '矿山多模态协同演化规律与动态图谱构建',
-    en: 'MULTIMODAL CO-EVOLUTION & DYNAMIC GRAPH',
-    text: '分析设备退化、负荷波动与环境变化之间的驱动关系、统计关联和时序共变模式；构建轻量化、多时间尺度的动态演化图谱，并实现在线增量更新。',
-    tags: ['因果发现', '动态图神经网络', '在线贝叶斯'],
-  },
-  {
-    no: '02', title: '面向协同演化动态的稳态进化优化算法设计',
-    en: 'STEADY-STATE EVOLUTIONARY OPTIMIZATION',
-    text: '将联合概率分布降维为典型场景图，为场景节点分配子种群，设计跨种群精英迁移与解结构相似性保持机制，生成平滑衔接的运行方案簇。',
-    tags: ['场景图', '种群协同', '平稳过渡'],
-  },
-  {
-    no: '03', title: '稳态进化优化知识的自主积累与搜索引导',
-    en: 'KNOWLEDGE ACCUMULATION & TRANSFER',
-    text: '构建与演化图谱拓扑同构的双层优化知识图谱，凝练可迁移搜索模式，基于图拓扑主动迁移，并建立置信度评估与自主演化规则。',
-    tags: ['双层知识图谱', '知识迁移', '置信度演化'],
-  },
-  {
-    no: '04', title: '典型矿山综合能源系统的集成验证与示范应用',
-    en: 'INTEGRATED VALIDATION & DEMONSTRATION',
-    text: '构建多模态耦合仿真环境，集成动态图谱、稳态优化与知识管理模块，形成“状态感知—图谱推演—方案优化—知识沉淀”闭环。',
-    tags: ['数值仿真', '闭环决策', '示范验证'],
-  },
-];
-
-const innovations = [
-  { no: '01', title: '演化知识图谱驱动的多模态协同建模方法', text: '以轻量化、多时间尺度的动态演化知识图谱，对“设备—负荷—环境”非线性耦合与延时反馈进行可解释、可推演的结构化表征。' },
-  { no: '02', title: '动态场景图引导的稳态协同进化优化范式', text: '将概率场景图直接作为搜索环境，为状态节点关联子种群，协同优化多条演化路径，实现长期动态中的搜索连续性与平滑过渡。' },
-  { no: '03', title: '模态与知识双图谱拓扑同构的调控机制', text: '构建与演化图谱拓扑同构的双层优化知识图谱，将优化经验锚定于物理场景节点，形成“场景驱动搜索、搜索凝练知识、知识反哺搜索”的闭环。' },
-];
-
-const planYears = [
-  { year: '2027', label: '演化建模', text: '多源数据融合与标准化；多模态耦合分析；动态演化图谱原型；在线增量更新验证。', output: '论文 5 篇 · 专利 1 项' },
-  { year: '2028', label: '进化求解', text: '典型场景图生成；种群协同进化框架；跨种群精英迁移；多场景并行求解器。', output: '论文 5 篇 · 专利 2 项 · 软著 2 项' },
-  { year: '2029', label: '知识进化', text: '双层知识图谱；图神经网络主动迁移；置信度评估与自主演化；知识引导搜索。', output: '论文 6 篇 · 专利 3 项' },
-  { year: '2030', label: '集成验证', text: '多模态仿真环境；协同决策软件架构；长周期对比实验；典型矿山示范应用。', output: '论文 4 篇 · 专利 4 项 · 软著 3 项' },
 ];
 
 const demoNotifications = [
